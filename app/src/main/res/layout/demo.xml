@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+    <!--thong tin sinh vien-->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="0.3"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <EditText
+            android:id="@+id/editMaSinhVien"
+            android:layout_width="250dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="50dp"
+            android:gravity="center"
+            android:hint="Mã sinh viên"
+            android:inputType="text">
+        </EditText>
+
+        <TextView
+            android:id="@+id/editHoTen"
+            android:layout_width="250dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="50dp"
+            android:gravity="center"
+            android:textSize="20sp"
+            android:hint="Họ tên"
+            android:inputType="text">
+        </TextView>
+
+        <TextView
+            android:id="@+id/editLop"
+            android:layout_width="250dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="50dp"
+            android:gravity="center"
+            android:textSize="20sp"
+            android:hint="Lớp"
+            android:inputType="text">
+        </TextView>
+    </LinearLayout>
+    <!--diem qt, diem gk, diem ck-->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="0.1"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/editDiemQT"
+            android:layout_width="100dp"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="30dp"
+            android:gravity="center"
+            android:hint="Điểm QT"
+            android:inputType="text">
+        </EditText>
+
+        <EditText
+            android:id="@+id/editDiemGK"
+            android:layout_width="100dp"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="30dp"
+            android:gravity="center"
+            android:hint="Điểm GK"
+            android:inputType="text">
+        </EditText>
+
+        <EditText
+            android:id="@+id/editDiemCK"
+            android:layout_width="100dp"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="30dp"
+            android:gravity="center"
+            android:hint="Điểm CK"
+            android:inputType="text">
+        </EditText>
+    </LinearLayout>
+    <!--diem tk va trang thai-->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="0.1"
+        android:gravity="center_horizontal"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/editDiemTK"
+            android:layout_width="100dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:layout_marginRight="30dp"
+            android:gravity="center"
+            android:text="Điểm TK">
+        </TextView>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Trạng thái:"
+            android:textSize="16sp"
+            android:layout_marginLeft="20dp"
+            android:layout_marginTop="30dp">
+        </TextView>
+        <TextView
+            android:id="@+id/textTrangThai"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="________"
+            android:textSize="16sp"
+            android:layout_marginLeft="3dp"
+            android:layout_marginTop="30dp">
+        </TextView>
+    </LinearLayout>
+    <!--button-->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="0.2"
+        android:gravity="center"
+        android:orientation="vertical">
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1">
+        <Button
+            android:id="@+id/buttonLuu"
+            android:layout_width="120dp"
+            android:layout_height="50dp"
+            android:layout_marginRight="20sp"
+            android:text="Lưu">
+        </Button>
+        <Button
+            android:id="@+id/buttonQuayLai"
+            android:layout_width="120dp"
+            android:layout_height="50dp"
+            android:layout_marginLeft="20sp"
+            android:text="Quay lại">
+        </Button>
+        </LinearLayout>
+        <!-- Xóa và Chỉnh sửa -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="50dp">
+
+            <Button
+                android:id="@+id/buttonXoa"
+                android:layout_width="120dp"
+                android:layout_height="50dp"
+                android:layout_marginRight="20dp"
+                android:text="Xóa" />
+
+            <Button
+                android:id="@+id/buttonChinhSua"
+                android:layout_width="120dp"
+                android:layout_height="50dp"
+                android:layout_marginLeft="20dp"
+                android:text="Chỉnh sửa" />
+        </LinearLayout>
+
+    </LinearLayout>
+</LinearLayout>

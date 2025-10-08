@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="#F4F4F4"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Chọn vai trò đăng nhập"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="#222222"
+        android:layout_marginBottom="40dp" />
+
+    <Button
+        android:id="@+id/btnAdmin"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="👑 Quản trị viên (Admin)"
+        android:backgroundTint="#E53935"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:layout_marginBottom="20dp"
+        android:padding="12dp" />
+
+    <Button
+        android:id="@+id/btnGiangVien"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="👨‍🏫 Giảng viên"
+        android:backgroundTint="#1E88E5"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:layout_marginBottom="20dp"
+        android:padding="12dp" />
+
+    <Button
+        android:id="@+id/btnSinhVien"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="🎓 Sinh viên"
+        android:backgroundTint="#43A047"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:padding="12dp" />
+
+</LinearLayout>
