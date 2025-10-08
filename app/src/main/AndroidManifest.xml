@@ -24,6 +24,8 @@
 
         <!-- Các activity phụ -->
         <activity android:name=".Enter_scores" />
+        <activity android:name=".View_only" />
+        <activity android:name=".ActivityDanhSachSinhVien"/>
         <activity android:name=".View_scores" />
 
     </application>

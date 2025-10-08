@@ -8,7 +8,9 @@ import android.view.View;
 import android.content.Intent;
 import androidx.appcompat.app.AppCompatActivity;
 
-public class View_scores extends AppCompatActivity {
+import java.util.ArrayList;
+
+public class View_only extends AppCompatActivity {
 
     private EditText editMaSV;
     private Button buttonXemDiem, buttonQuayLai;
@@ -36,14 +38,32 @@ public class View_scores extends AppCompatActivity {
         textDiemTK = findViewById(R.id.textDiemTK_Xem);
         textTrangThai = findViewById(R.id.textTrangThai_Xem);
         spinnerMonHoc_Xem = findViewById(R.id.spinnerMonHoc_Xem);
-        spinnerHocKy_Xem = findViewById(R.id.spinnerHocKy_Xem);
 
-        // Dữ liệu cho Spinner
-        String[] hocKyList = {"Học kỳ 1", "Học kỳ 2", "Học kỳ 3"};
-        String[] monHocList = {"Toán", "Lý", "Hóa", "Anh", "Tin học"};
-        spinnerHocKy_Xem.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, hocKyList));
-        spinnerMonHoc_Xem.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, monHocList));
+        // 🟩 Load dữ liệu Spinner môn học từ bảng MonHoc
+        try {
+            Cursor cursor = database.rawQuery("SELECT TenMH FROM MonHoc", null);
+            ArrayList<String> monHocList = new ArrayList<>();
 
+            if (cursor.moveToFirst()) {
+                do {
+                    String tenMH = cursor.getString(cursor.getColumnIndexOrThrow("TenMH"));
+                    monHocList.add(tenMH);
+                } while (cursor.moveToNext());
+            }
+
+            cursor.close();
+
+            if (monHocList.isEmpty()) {
+                monHocList.add("⚠️ Chưa có môn học trong CSDL");
+            }
+
+            ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, monHocList);
+            spinnerMonHoc_Xem.setAdapter(adapter);
+
+        } catch (Exception e) {
+            Toast.makeText(this, "Lỗi khi tải danh sách môn học!", Toast.LENGTH_SHORT).show();
+            e.printStackTrace();
+        }
         buttonXemDiem.setOnClickListener(v -> {
             String maSV = editMaSV.getText().toString().trim();
 
@@ -52,8 +72,18 @@ public class View_scores extends AppCompatActivity {
                 return;
             }
 
-            Cursor cursor = database.rawQuery("SELECT * FROM " + Database.TB_Diem + " WHERE MaSV = ?", new String[]{maSV});
+            Cursor cursor = database.rawQuery(
+                    "SELECT sv.HoTen, mh.TenMH, d.DiemQT, d.DiemGK, d.DiemCK, d.DiemTK, d.TrangThai " +
+                            "FROM SinhVien sv " +
+                            "JOIN Diem d ON sv.MaSV = d.MaSV " +
+                            "JOIN LopMonHoc lm ON d.MaLopMH = lm.MaLopMH " +
+                            "JOIN MonHoc mh ON lm.MaMH = mh.MaMH " +
+                            "WHERE sv.MaSV = ?",
+                    new String[]{maSV});
+
             if (cursor.moveToFirst()) {
+                textHoTen.setText("Họ tên: " + cursor.getString(cursor.getColumnIndexOrThrow("HoTen")));
+                textMonHoc.setText("Môn học: " + cursor.getString(cursor.getColumnIndexOrThrow("TenMH")));
                 textDiemQT.setText("Điểm QT: " + cursor.getDouble(cursor.getColumnIndexOrThrow("DiemQT")));
                 textDiemGK.setText("Điểm GK: " + cursor.getDouble(cursor.getColumnIndexOrThrow("DiemGK")));
                 textDiemCK.setText("Điểm CK: " + cursor.getDouble(cursor.getColumnIndexOrThrow("DiemCK")));
@@ -70,7 +100,7 @@ public class View_scores extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 // Quay lại màn hình chọn vai trò hoặc main
-                Intent intent = new Intent(View_scores.this, MainActivity.class);
+                Intent intent = new Intent(View_only.this, MainActivity.class);
                 startActivity(intent);
                 finish(); // Kết thúc activity hiện tại
             }

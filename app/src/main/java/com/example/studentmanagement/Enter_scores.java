@@ -1,19 +1,22 @@
 package com.example.studentmanagement;
 
 import android.content.ContentValues;
+import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
 import android.view.View;
+import java.util.ArrayList;
 import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
+
 
 public class Enter_scores extends AppCompatActivity {
 
     private Spinner spinnerHocKy, spinnerMonHoc;
-    private Button buttonHienThiDanhSach, buttonQuayLai, buttonLuu, buttonChinhSua;
+    private Button buttonHienThiDanhSach, buttonQuayLai, buttonLuu, buttonChinhSua,buttonCheck_MSV;
     private LinearLayout layoutNhapDiem;
     private EditText editMaSinhVien, editDiemQT, editDiemGK, editDiemCK;
-    private TextView textDiemTK, textTrangThai;
+    private TextView textDiemTK, textTrangThai,textHoTen,textLop;
     Database dbHelper;
     private SQLiteDatabase database;
 
@@ -27,7 +30,6 @@ public class Enter_scores extends AppCompatActivity {
         database = dbHelper.open();
 
         // Ánh xạ View
-        spinnerHocKy = findViewById(R.id.spinnerHocKy);
         spinnerMonHoc = findViewById(R.id.spinnerMonHoc);
         buttonHienThiDanhSach = findViewById(R.id.buttonHienThiDanhSach);
         buttonQuayLai = findViewById(R.id.buttonQuayLai);
@@ -40,21 +42,57 @@ public class Enter_scores extends AppCompatActivity {
         editDiemCK = findViewById(R.id.editDiemCK);
         textDiemTK = findViewById(R.id.textDiemTK);
         textTrangThai = findViewById(R.id.textTrangThai);
+        textHoTen = findViewById(R.id.textHoTen);
+        textLop = findViewById(R.id.textLop);
 
-        // Dữ liệu Spinner
-        String[] hocKyList = {"Học kỳ 1", "Học kỳ 2", "Học kỳ 3"};
-        String[] monHocList = {"Toán", "Lý", "Hóa", "Anh", "Tin học"};
-        spinnerHocKy.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, hocKyList));
-        spinnerMonHoc.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, monHocList));
+        // 🟩 Nhận dữ liệu được gửi từ màn danh sách sinh viên
+        String maSV = getIntent().getStringExtra("MaSV");
+        String hoTen = getIntent().getStringExtra("HoTen");
+        String maLop = getIntent().getStringExtra("MaLop");
+
+        if (maSV != null) {
+            editMaSinhVien.setText(maSV);
+            editMaSinhVien.setEnabled(false); // Khóa không cho sửa
+        }
+        if (hoTen != null) {
+            textHoTen.setText("Họ tên: " + hoTen);
+        }
+        if (maLop != null) {
+            textLop.setText("Lớp: " + maLop);
+        }
+
+        // 🟩 Load dữ liệu Spinner môn học từ bảng MonHoc
+        try {
+            Cursor cursor = database.rawQuery("SELECT TenMH FROM MonHoc", null);
+            ArrayList<String> monHocList = new ArrayList<>();
+
+            if (cursor.moveToFirst()) {
+                do {
+                    String tenMH = cursor.getString(cursor.getColumnIndexOrThrow("TenMH"));
+                    monHocList.add(tenMH);
+                } while (cursor.moveToNext());
+            }
+
+            cursor.close();
+
+            if (monHocList.isEmpty()) {
+                monHocList.add("⚠️ Chưa có môn học trong CSDL");
+            }
+
+            ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, monHocList);
+            spinnerMonHoc.setAdapter(adapter);
+
+        } catch (Exception e) {
+            Toast.makeText(this, "Lỗi khi tải danh sách môn học!", Toast.LENGTH_SHORT).show();
+            e.printStackTrace();
+        }
 
         // Nút hiển thị/ẩn form
         buttonHienThiDanhSach.setOnClickListener(v -> layoutNhapDiem.setVisibility(View.VISIBLE));
         buttonQuayLai.setOnClickListener(v -> layoutNhapDiem.setVisibility(View.GONE));
-
         // 🟩 Nút Lưu điểm
         buttonLuu.setOnClickListener(v -> {
             try {
-                String maSV = editMaSinhVien.getText().toString().trim();
                 String diemQTStr = editDiemQT.getText().toString().trim();
                 String diemGKStr = editDiemGK.getText().toString().trim();
                 String diemCKStr = editDiemCK.getText().toString().trim();
@@ -96,7 +134,6 @@ public class Enter_scores extends AppCompatActivity {
         // Nút Chỉnh sửa điểm
         buttonChinhSua.setOnClickListener(v -> {
             try {
-                String maSV = editMaSinhVien.getText().toString().trim();
                 String diemQTStr = editDiemQT.getText().toString().trim();
                 String diemGKStr = editDiemGK.getText().toString().trim();
                 String diemCKStr = editDiemCK.getText().toString().trim();
